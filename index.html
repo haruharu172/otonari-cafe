@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTONARI CAFE｜周南市新堀の週末カフェ</title>
+  <meta property="og:title" content="OTONARI CAFE｜周南市新堀の週末カフェ" />
+  <meta property="og:description" content="周南市新堀にある週末限定の隠れ家カフェ。季節のランチや手作りスイーツ、淹れたての珈琲でゆったりとしたひとときをお過ごしください。" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #faf8f4;
+      --bg-surface: #ffffff;
+      --bg-warm: #f1ede4;
+      --ink-main: #272420;
+      --ink-muted: #6b655d;
+      --accent-cafe: #5c6b53;
+      --accent-gold: #9c7a4c;
+      --border: rgba(39, 36, 32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      line-height: 1.75;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .en {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.16em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .demo-banner {
+      background: #2b2e28;
+      color: #f2f4ef;
+      font-size: 10px;
+      text-align: center;
+      padding: 5px 10px;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .brand-sub {
+      font-size: 8.5px;
+      color: var(--accent-gold);
+      letter-spacing: 0.14em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--ink-main);
+    }
+
+    .nav-cta {
+      background: var(--accent-cafe);
+      color: #fff;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      padding: 40px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.06fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 10.5px;
+      color: var(--accent-cafe);
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(19px, 3.6vw, 34px);
+      font-weight: 500;
+      line-height: 1.48;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-cafe);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(92, 107, 83, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #6f8064;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(39, 36, 32, 0.26);
+      color: var(--ink-main);
+      background: var(--bg-surface);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cafe);
+      background: var(--bg-warm);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(39, 36, 32, 0.14);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -12px;
+      left: 14px;
+      right: 14px;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(39, 36, 32, 0.08);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .hero-badge strong {
+      display: block;
+      color: var(--ink-main);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 66px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-head .en {
+      display: block;
+      font-size: 12px;
+      color: var(--accent-cafe);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .section-head h2 {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(18px, 3vw, 25px);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .concept-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(39, 36, 32, 0.04);
+    }
+
+    .card-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 5px;
+    }
+
+    .card h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .card p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .menu-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px 22px;
+      box-shadow: 0 4px 20px rgba(39, 36, 32, 0.04);
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .menu-title {
+      font-family: "Noto Serif JP", serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .menu-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .menu-price {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--accent-cafe);
+      flex-shrink: 0;
+    }
+
+    .menu-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .access-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(39, 36, 32, 0.04);
+    }
+
+    .info-card h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.05em;
+    }
+
+    dl {
+      font-size: 12.5px;
+    }
+
+    dt {
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-top: 9px;
+      font-size: 11.5px;
+    }
+
+    dt:first-child {
+      margin-top: 0;
+    }
+
+    dd {
+      color: var(--ink-main);
+    }
+
+    dd a {
+      color: var(--ink-main);
+      text-decoration: underline;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer {
+      background: #272420;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 30px 0;
+      font-size: 11.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    footer a {
+      color: #d8c29d;
+      text-decoration: none;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+      .hero {
+        padding: 26px 0 48px;
+      }
+      .hero h1 {
+        font-size: 18.5px;
+        line-height: 1.45;
+      }
+      .hero p {
+        font-size: 12px;
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+      .hero-img {
+        height: 220px;
+      }
+      nav,
+      .brand-sub {
+        display: none;
+      }
+      section {
+        padding: 44px 0;
+      }
+      .section-head {
+        margin-bottom: 24px;
+      }
+      .section-head h2 {
+        font-size: 17.5px;
+      }
+      .menu-wrap {
+        padding: 18px 15px;
+      }
+      .menu-row {
+        flex-direction: column;
+        gap: 3px;
+        padding: 11px 0;
+      }
+      .menu-title {
+        font-size: 13.5px;
+      }
+      .menu-sub {
+        font-size: 11px;
+      }
+      .menu-price {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ※Webサイト制作のご提案用に作成したサンプルページです（写真・メニュー価格は仮サンプルです）。
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-main">OTONARI CAFE</span>
+        <span class="brand-sub">SHUNAN SHINBORI</span>
+      </a>
+      <div class="nav-right">
+        <nav>
+          <a href="#concept">CONCEPT</a>
+          <a href="#menu">MENU</a>
+          <a href="#access">ACCESS</a>
+        </nav>
+        <a href="https://www.instagram.com/otonaricafe/" target="_blank" rel="noopener noreferrer" class="nav-cta">Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-label en">SHUNAN SHINBORI WEEKEND CAFE</span>
+        <h1>週末の昼下がりに、<br>ほっと心がほどけるカフェ時間。</h1>
+        <p>
+          周南市新堀で週末にオープンする落ち着いたカフェ。季節のランチや丁寧な手作りスイーツ、香り豊かな珈琲とともに、ゆったりとした休日をお過ごしください。
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">メニュー目安を見る</a>
+          <a href="https://www.instagram.com/otonaricafe/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">公式Instagramを見る</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          class="hero-img"
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80"
+          alt="OTONARI CAFE カフェイメージ"
+        />
+        <div class="hero-badge">
+          <strong>周南市新堀・金土日オープンのカフェ</strong>
+          <span>季節のカフェランチ・手作りスイーツ・珈琲</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept" class="concept-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">CONCEPT</span>
+        <h2>OTONARI CAFE のこだわり</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01 / WEEKEND RETREAT</div>
+          <h3>週末だけの特別なひととき</h3>
+          <p>
+            平日の忙しさを少し離れて、金・土・日の昼間にゆったりと羽を休められる心地よい空間をご用意しています。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-num">02 / HOMEMADE SWEETS</div>
+          <h3>季節を感じる手作りランチ＆甘味</h3>
+          <p>
+            旬の素材を取り入れたランチプレートや、珈琲と相性抜群の手作りスイーツを丁寧にお作りしています。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-num">03 / WARM ATMOSPHERE</div>
+          <h3>お一人でも気軽に立ち寄れる居心地</h3>
+          <p>
+            読書やカフェ巡り、ご友人との穏やかなおしゃべりなど、思い思いのペースでお過ごしいただけます。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">MENU</span>
+        <h2>メニュー目安（サンプル）</h2>
+      </div>
+      <div class="menu-wrap">
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">季節のカフェランチプレート</div>
+            <div class="menu-sub">旬の野菜や食材を彩りよく盛り付けた週末ランチ</div>
+          </div>
+          <div class="menu-price">¥1,200〜（仮）</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">本日の手作りケーキ・季節のスイーツ</div>
+            <div class="menu-sub">ティータイムにぴったりな優しい甘さの自家製デザート</div>
+          </div>
+          <div class="menu-price">¥550〜（仮）</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">ハンドドリップ珈琲・カフェラテ</div>
+            <div class="menu-sub">スイーツとの相性を考えた香り高い一杯</div>
+          </div>
+          <div class="menu-price">¥500〜（仮）</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">紅茶・季節の自家製ドリンク</div>
+            <div class="menu-sub">気分に合わせて選べる各種ソフトドリンク</div>
+          </div>
+          <div class="menu-price">¥550〜（仮）</div>
+        </div>
+
+        <div class="menu-footer">
+          <span class="menu-note">※正式なメニュー内容・価格・営業日は実際の店舗情報に合わせて差し替え可能です。</span>
+          <a href="https://www.instagram.com/otonaricafe/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">公式Instagramで最新情報を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="access-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">SHOP INFO &amp; ACCESS</span>
+        <h2>店舗情報・アクセス</h2>
+      </div>
+      <div class="access-grid">
+        <div class="info-card">
+          <h3>店舗概要</h3>
+          <dl>
+            <dt>店名</dt>
+            <dd>OTONARI CAFE</dd>
+            <dt>エリア</dt>
+            <dd>山口県周南市新堀</dd>
+            <dt>営業時間</dt>
+            <dd>金〜日 11:30〜17:00（月〜木定休／最新営業日はInstagramにてご案内）</dd>
+            <dt>公式Instagram</dt>
+            <dd><a href="https://www.instagram.com/otonaricafe/" target="_blank" rel="noopener noreferrer">@otonaricafe</a></dd>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <h3>アクセスマップ</h3>
+          <iframe
+            class="map-frame"
+            src="https://maps.google.com/maps?q=山口県周南市新堀+OTONARI+CAFE&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="OTONARI CAFE アクセスマップ">
+          </iframe>
+          <div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=山口県周南市新堀+OTONARI+CAFE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary btn-sm"
+            >Googleマップで経路を見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">OTONARI CAFE</div>
+        <div>山口県周南市新堀｜Instagram: @otonaricafe</div>
+      </div>
+      <div><a href="#">PAGE TOP ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
